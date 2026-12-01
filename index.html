@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087e9b">
+<title>Merge Island</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #17445a;
+  background:
+    radial-gradient(ellipse at 50% 40%, #b5f1df 0%, transparent 55%),
+    linear-gradient(180deg, #38c9dc, #087f9f 65%, #075b7a);
+  overflow-x: hidden;
+}
+
+.game {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  min-height: 100vh;
+  padding: 15px 15px 25px;
+  position: relative;
+}
+
+header {
+  text-align: center;
+  color: white;
+  padding: 10px 0 15px;
+  text-shadow: 0 3px 5px #07536a;
+}
+
+.logo {
+  font-size: 35px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+
+.island {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 15%, #fff4b7 0%, transparent 35%),
+    linear-gradient(180deg, #ffe9a6, #e9bd70);
+  border: 5px solid #b47a42;
+  border-radius: 48% 48% 25px 25px / 17% 17% 25px 25px;
+  padding: 18px 12px 22px;
+  box-shadow:
+    0 12px 0 #86552f,
+    0 18px 25px #003c5866;
+}
+
+.decorations {
+  display: flex;
+  justify-content: space-between;
+  font-size: 35px;
+  padding: 0 8px 12px;
+}
+
+.island-name {
+  text-align: center;
+  color: #8a5325;
+  font-weight: 900;
+  font-size: 20px;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 0 #fff1b9;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.stat {
+  background: linear-gradient(180deg, #fff, #d9f5f2);
+  border: 2px solid #a5e8df;
+  border-radius: 14px;
+  text-align: center;
+  padding: 9px 3px;
+  box-shadow: 0 4px 0 #9a774d;
+}
+
+.stat small {
+  display: block;
+  font-size: 10px;
+  font-weight: bold;
+  color: #59818a;
+}
+
+.stat strong {
+  display: block;
+  font-size: 21px;
+  color: #087e91;
+  margin-top: 3px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 10px;
+  background: linear-gradient(145deg, #b87940, #82502e);
+  border-radius: 19px;
+  border: 3px solid #f5d18a;
+  box-shadow:
+    inset 0 3px 8px #593819,
+    0 5px 0 #704322;
+}
+
+.cell {
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 2px solid #d5a66b;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #f6dca5, #c99459);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  box-shadow: inset 0 3px 5px #fff6;
+  transition: transform .15s, border .15s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cell:active {
+  transform: scale(.94);
+}
+
+.cell.selected {
+  border: 4px solid #fff;
+  background: linear-gradient(145deg, #fff5a5, #f8c34f);
+  transform: scale(.95);
+  box-shadow: 0 0 13px #fff;
+}
+
+.cell.empty {
+  opacity: .48;
+}
+
+.object {
+  font-size: clamp(27px, 9vw, 42px);
+  filter: drop-shadow(0 5px 2px #65432366);
+  line-height: 1.1;
+}
+
+.object-name {
+  font-size: 9px;
+  font-weight: bold;
+  color: #684326;
+  margin-top: 4px;
+}
+
+.instructions {
+  background: #fff4ce;
+  border-radius: 13px;
+  padding: 12px;
+  margin-top: 18px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #80552c;
+  font-weight: bold;
+  border: 2px solid #e7bd76;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  flex: 1;
+  border: 0;
+  padding: 14px 8px;
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #07566a;
+}
+
+.restart {
+  color: white;
+  background: linear-gradient(#27a9c0, #087c99);
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #07566a;
+}
+
+.next {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 15px;
+  text-align: center;
+  background: #fff1b9;
+  color: #8c572b;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+footer {
+  color: white;
+  text-align: center;
+  font-size: 11px;
+  margin-top: 22px;
+  opacity: .9;
+}
+
+@media (max-width: 350px) {
+  .board {
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .cell {
+    border-radius: 9px;
+  }
+
+  .object-name {
+    font-size: 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+<header>
+  <div class="logo">🌴 MERGE ISLAND</div>
+  <div class="subtitle">YOUR TROPICAL ADVENTURE</div>
+</header>
+
+<div class="island">
+
+  <div class="decorations">
+    <span>🌴</span>
+    <span>☀️</span>
+    <span>🌴</span>
+  </div>
+
+  <div class="island-name">🏝️ Coconut Cove</div>
+
+  <div class="stats">
+    <div class="stat">
+      <small>⭐ SCORE</small>
+      <strong id="score">0</strong>
+    </div>
+
+    <div class="stat">
+      <small>🏆 BEST</small>
+      <strong id="best">0</strong>
+    </div>
+
+    <div class="stat">
+      <small>🎯 MOVES</small>
+      <strong id="moves">0</strong>
+    </div>
+  </div>
+
+  <div class="board" id="board"></div>
+
+  <div class="instructions" id="message">
+    🌺 Welcome to Coconut Cove!<br>
+    Tap one object, then tap an identical object
+    to merge them into something bigger!
+  </div>
+
+  <div class="actions">
+    <button class="restart" onclick="restartGame()">
+      🔄 RESTART GAME
+    </button>
+  </div>
+
+  <div class="next">
+    🌊 Explore • Merge • Discover • Grow 🌊
+  </div>
+
+</div>
+
+<footer>
+  MERGE ISLAND © 2026<br>
+  Made for adventurous players everywhere 🌴
+</footer>
+
+</div>
+
+<script>
+const objects = [
+  { emoji: "🥥", name: "Coconut" },
+  { emoji: "🍋", name: "Lime" },
+  { emoji: "🍊", name: "Orange" },
+  { emoji: "🍍", name: "Pineapple" },
+  { emoji: "🍉", name: "Watermelon" },
+  { emoji: "🌺", name: "Tropical Flower" },
+  { emoji: "🛖", name: "Beach Hut" },
+  { emoji: "⛵", name: "Island Boat" }
+];
+
+const boardElement = document.getElementById("board");
+
+let board = [];
+let selected = null;
+let score = 0;
+let moves = 0;
+let best = Number(localStorage.getItem("mergeBest") || 0);
+let gameOver = false;
+
+const SIZE = 16;
+
+function createBoard() {
+  board = Array(SIZE).fill(null);
+
+  // Begin with four matching pairs.
+  const positions = [];
+
+  while (positions.length < 8) {
+    const position = Math.floor(Math.random() * SIZE);
+
+    if (!positions.includes(position)) {
+      positions.push(position);
+    }
+  }
+
+  for (let i = 0; i < 8; i += 2) {
+    const level = Math.floor(Math.random() * 3);
+    board[positions[i]] = level;
+    board[positions[i + 1]] = level;
+  }
+}
+
+function render() {
+  boardElement.innerHTML = "";
+
+  board.forEach((level, index) => {
+    const cell = document.createElement("div");
+
+    cell.className = "cell";
+
+    if (level === null) {
+      cell.classList.add("empty");
+      cell.innerHTML = '<span class="object">🌱</span>';
+    } else {
+      cell.innerHTML = `
+        <span class="object">${objects[level].emoji}</span>
+        <span class="object-name">${objects[level].name}</span>
+      `;
+    }
+
+    if (selected === index) {
+      cell.classList.add("selected");
+    }
+
+    cell.addEventListener("click", () => tapCell(index));
+
+    boardElement.appendChild(cell);
+  });
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("best").textContent = best;
+  document.getElementById("moves").textContent = moves;
+}
+
+function setMessage(message) {
+  document.getElementById("message").innerHTML = message;
+}
+
+function tapCell(index) {
+  if (gameOver) return;
+
+  const level = board[index];
+
+  if (level === null) {
+    setMessage("🌱 That space is empty. Select an object first!");
+    return;
+  }
+
+  if (selected === null) {
+    selected = index;
+    setMessage("✨ Now tap another " +
+      objects[level].name + " to merge!");
+    render();
+    return;
+  }
+
+  if (selected === index) {
+    selected = null;
+    setMessage("Choose an object to begin merging!");
+    render();
+    return;
+  }
+
+  const firstLevel = board[selected];
+
+  if (firstLevel === level) {
+    mergeObjects(selected, index);
+    return;
+  }
+
+  selected = index;
+  setMessage("💡 Choose another " +
+    objects[level].name + " to merge!");
+  render();
+}
+
+function mergeObjects(first, second) {
+  const oldLevel = board[first];
+
+  if (oldLevel >= objects.length - 1) {
+    setMessage("🏝️ You've discovered the highest object!");
+    selected = null;
+    render();
+    return;
+  }
+
+  // Upgrade the first object.
+  board[first] = oldLevel + 1;
+
+  // Remove the second object.
+  board[second] = null;
+
+  moves++;
+  score += (oldLevel + 1) * 100;
+
+  if (score > best) {
+    best = score;
+    localStorage.setItem("mergeBest", best);
+  }
+
+  selected = null;
+
+  // Add a new object in an empty space.
+  spawnObject();
+
+  setMessage(
+    "🎉 Amazing! You created a " +
+    objects[oldLevel + 1].name +
+    "! Keep merging!"
+  );
+
+  render();
+
+  checkGameOver();
+}
+
+function spawnObject() {
+  const empty = [];
+
+  board.forEach((value, index) => {
+    if (value === null) empty.push(index);
+  });
+
+  if (empty.length === 0) return;
+
+  const position =
+    empty[Math.floor(Math.random() * empty.length)];
+
+  const level = Math.floor(Math.random() * 3);
+
+  board[position] = level;
+}
+
+function checkGameOver() {
+  const empty = board.includes(null);
+
+  const possibleMerge = board.some((level, index) => {
+    if (level === null || level === objects.length - 1) {
+      return false;
+    }
+
+    return board.some((other, otherIndex) =>
+      otherIndex !== index && other === level
+    );
+  });
+
+  if (!empty && !possibleMerge) {
+    gameOver = true;
+    setMessage(
+      "🏝️ GAME OVER! Your island adventure is complete. " +
+      "Your score: " + score +
+      ". Tap Restart to play again!"
+    );
+  }
+}
+
+function restartGame() {
+  score = 0;
+  moves = 0;
+  selected = null;
+  gameOver = false;
+
+  createBoard();
+  setMessage(
+    "🌺 A new adventure begins! Find matching objects and merge them!"
+  );
+
+  render();
+}
+
+createBoard();
+render();
+
+</script>
+
+</body>
+</html>
