@@ -1,0 +1,232 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 800 400">
+
+<defs>
+
+  <linearGradient id="coconut" x2="1" y2="1">
+    <stop stop-color="#a96832"/>
+    <stop offset=".5" stop-color="#633419"/>
+    <stop offset="1" stop-color="#321b10"/>
+  </linearGradient>
+
+  <linearGradient id="fruit" x2=".8" y2="1">
+    <stop stop-color="#fff18a"/>
+    <stop offset=".45" stop-color="#ffae20"/>
+    <stop offset="1" stop-color="#e85c08"/>
+  </linearGradient>
+
+  <linearGradient id="pine" x2="1" y2="1">
+    <stop stop-color="#fff56a"/>
+    <stop offset=".5" stop-color="#ffae00"/>
+    <stop offset="1" stop-color="#dc6900"/>
+  </linearGradient>
+
+  <linearGradient id="green" x2="1" y2="1">
+    <stop stop-color="#b7f45a"/>
+    <stop offset=".5" stop-color="#36ad36"/>
+    <stop offset="1" stop-color="#12652b"/>
+  </linearGradient>
+
+  <linearGradient id="flower" x2="1" y2="1">
+    <stop stop-color="#ffb4e0"/>
+    <stop offset=".5" stop-color="#ff4e9b"/>
+    <stop offset="1" stop-color="#bd1768"/>
+  </linearGradient>
+
+  <linearGradient id="wood" x2="1" y2="1">
+    <stop stop-color="#e8ae60"/>
+    <stop offset=".5" stop-color="#a96330"/>
+    <stop offset="1" stop-color="#60351e"/>
+  </linearGradient>
+
+  <linearGradient id="water" x2="0" y2="1">
+    <stop stop-color="#74eaff"/>
+    <stop offset="1" stop-color="#087db8"/>
+  </linearGradient>
+
+  <radialGradient id="shine" cx=".3" cy=".2" r=".8">
+    <stop stop-color="#fff" stop-opacity=".8"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+
+  <filter id="shadow" x="-40%" y="-40%"
+          width="180%" height="180%">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+
+  <g id="coconut">
+    <ellipse cx="50" cy="91" rx="36" ry="7"
+             fill="#39200e" opacity=".3" filter="url(#shadow)"/>
+    <path d="M17 39 Q17 5 50 8 Q85 5 84 42
+             Q82 81 50 86 Q18 81 17 39Z"
+          fill="url(#coconut)" stroke="#49230f" stroke-width="3"/>
+    <path d="M21 40 Q16 15 44 12 Q28 32 30 62
+             Q22 57 21 40Z" fill="#d08a4a" opacity=".5"/>
+    <ellipse cx="50" cy="26" rx="22" ry="13"
+             fill="#fff3d0" stroke="#57301b" stroke-width="5"/>
+    <ellipse cx="50" cy="26" rx="15" ry="7"
+             fill="#fffdf1"/>
+    <path d="M30 66 Q50 81 71 65"
+          fill="none" stroke="#b47a46" stroke-width="3"/>
+    <ellipse cx="35" cy="44" rx="8" ry="17"
+             fill="url(#shine)" opacity=".5"/>
+  </g>
+
+  <g id="lime">
+    <ellipse cx="50" cy="87" rx="35" ry="7"
+             fill="#23441b" opacity=".25"/>
+    <circle cx="50" cy="46" r="36"
+            fill="url(#green)" stroke="#397b22" stroke-width="3"/>
+    <path d="M20 44 Q30 9 61 12"
+          fill="none" stroke="#d8ff8c" stroke-width="8"
+          stroke-linecap="round" opacity=".6"/>
+    <ellipse cx="40" cy="28" rx="14" ry="9"
+             fill="url(#shine)"/>
+    <path d="M50 12 Q54 4 61 7"
+          fill="none" stroke="#315b19" stroke-width="4"/>
+  </g>
+
+  <g id="orange">
+    <ellipse cx="50" cy="88" rx="35" ry="7"
+             fill="#713000" opacity=".25"/>
+    <circle cx="50" cy="48" r="36"
+            fill="url(#fruit)" stroke="#c65a08" stroke-width="3"/>
+    <path d="M49 12 Q54 4 63 10"
+          fill="none" stroke="#347a25" stroke-width="5"
+          stroke-linecap="round"/>
+    <path d="M53 12 Q65 1 75 11 Q65 19 53 12Z"
+          fill="#3f9e32"/>
+    <ellipse cx="35" cy="29" rx="14" ry="9"
+             fill="url(#shine)"/>
+  </g>
+
+  <g id="pineapple">
+    <ellipse cx="50" cy="91" rx="35" ry="6"
+             fill="#713000" opacity=".25"/>
+    <path d="M50 32 Q20 5 25 0 Q47 5 50 29
+             Q51 -1 65 0 Q65 16 55 32
+             Q79 9 80 17 Q77 32 58 39Z"
+          fill="#319a3c" stroke="#176b2b" stroke-width="2"/>
+    <path d="M50 24 Q84 24 79 62
+             Q73 88 50 88 Q24 84 21 62
+             Q17 26 50 24Z"
+          fill="url(#pine)" stroke="#c87900" stroke-width="3"/>
+    <path d="M31 38 L68 76 M23 54 L62 85
+             M43 28 L79 59 M69 33 L30 79
+             M78 47 L39 87"
+          stroke="#a95d00" stroke-width="2" opacity=".7"/>
+    <path d="M50 27 L44 41 L57 52 L42 65 L54 82"
+          fill="none" stroke="#ffe57b" stroke-width="3"/>
+    <ellipse cx="39" cy="39" rx="12" ry="6"
+             fill="url(#shine)"/>
+  </g>
+
+  <g id="watermelon">
+    <ellipse cx="50" cy="89" rx="38" ry="7"
+             fill="#274a19" opacity=".25"/>
+    <path d="M10 47 Q50 -4 90 47 Q50 103 10 47Z"
+          fill="#278d36" stroke="#145d29" stroke-width="4"/>
+    <path d="M19 46 Q50 6 81 46 Q50 86 19 46Z"
+          fill="#ff4053"/>
+    <path d="M19 46 Q50 6 81 46"
+          fill="none" stroke="#b7e75a" stroke-width="5"/>
+    <g fill="#251c18">
+      <ellipse cx="36" cy="39" rx="2.5" ry="5" transform="rotate(-20 36 39)"/>
+      <ellipse cx="52" cy="27" rx="2.5" ry="5"/>
+      <ellipse cx="65" cy="42" rx="2.5" ry="5" transform="rotate(20 65 42)"/>
+      <ellipse cx="50" cy="55" rx="2.5" ry="5"/>
+    </g>
+    <path d="M30 40 Q44 20 58 22"
+          fill="none" stroke="#fff" stroke-width="5"
+          opacity=".4"/>
+  </g>
+
+  <g id="flower">
+    <ellipse cx="50" cy="88" rx="30" ry="6"
+             fill="#682342" opacity=".2"/>
+    <g fill="url(#flower)" stroke="#c52670" stroke-width="2">
+      <ellipse cx="50" cy="25" rx="15" ry="25"/>
+      <ellipse cx="50" cy="25" rx="15" ry="25" transform="rotate(72 50 50)"/>
+      <ellipse cx="50" cy="25" rx="15" ry="25" transform="rotate(144 50 50)"/>
+      <ellipse cx="50" cy="25" rx="15" ry="25" transform="rotate(216 50 50)"/>
+      <ellipse cx="50" cy="25" rx="15" ry="25" transform="rotate(288 50 50)"/>
+    </g>
+    <circle cx="50" cy="50" r="12"
+            fill="#ffdf35" stroke="#e89a13" stroke-width="3"/>
+    <circle cx="46" cy="46" r="4" fill="#fff8a1"/>
+    <path d="M50 65 L50 86"
+          stroke="#268b36" stroke-width="5"/>
+  </g>
+
+  <g id="hut">
+    <ellipse cx="50" cy="91" rx="43" ry="7"
+             fill="#442b18" opacity=".3"/>
+    <path d="M17 43 L50 8 L84 43Z"
+          fill="#e7b45d" stroke="#98602e" stroke-width="4"/>
+    <path d="M10 45 L50 6 L90 45"
+          fill="none" stroke="#ffe2a0" stroke-width="7"/>
+    <rect x="23" y="43" width="54" height="43"
+          rx="3" fill="#d58d48" stroke="#89532d" stroke-width="3"/>
+    <rect x="42" y="58" width="18" height="28"
+          rx="3" fill="#60351d"/>
+    <rect x="28" y="51" width="10" height="12"
+          fill="#9eeaff" stroke="#77421e" stroke-width="2"/>
+    <path d="M16 44 L50 14 L84 44"
+          fill="none" stroke="#fff0bd" stroke-width="3"/>
+    <path d="M22 43 L50 16 L78 43"
+          fill="none" stroke="#ba793c" stroke-width="2"/>
+  </g>
+
+  <g id="boat">
+    <ellipse cx="50" cy="85" rx="40" ry="6"
+             fill="#123e56" opacity=".25"/>
+    <path d="M10 65 L90 65 L75 83 L27 83Z"
+          fill="url(#wood)" stroke="#60351e" stroke-width="3"/>
+    <path d="M47 12 L47 63 L14 63Z"
+          fill="#fff4d0" stroke="#b5793d" stroke-width="2"/>
+    <path d="M53 22 L86 63 L53 63Z"
+          fill="#f05b47" stroke="#a83d32" stroke-width="2"/>
+    <path d="M50 8 L50 65"
+          stroke="#623a20" stroke-width="4"/>
+    <path d="M13 71 Q50 81 87 71"
+          fill="none" stroke="#ffe0a0" stroke-width="3"/>
+  </g>
+
+</defs>
+
+<!-- Reusable object symbols -->
+<symbol id="item-coconut" viewBox="0 0 100 100">
+  <use xlink:href="#coconut"/>
+</symbol>
+
+<symbol id="item-lime" viewBox="0 0 100 100">
+  <use xlink:href="#lime"/>
+</symbol>
+
+<symbol id="item-orange" viewBox="0 0 100 100">
+  <use xlink:href="#orange"/>
+</symbol>
+
+<symbol id="item-pineapple" viewBox="0 0 100 100">
+  <use xlink:href="#pineapple"/>
+</symbol>
+
+<symbol id="item-watermelon" viewBox="0 0 100 100">
+  <use xlink:href="#watermelon"/>
+</symbol>
+
+<symbol id="item-flower" viewBox="0 0 100 100">
+  <use xlink:href="#flower"/>
+</symbol>
+
+<symbol id="item-hut" viewBox="0 0 100 100">
+  <use xlink:href="#hut"/>
+</symbol>
+
+<symbol id="item-boat" viewBox="0 0 100 100">
+  <use xlink:href="#boat"/>
+</symbol>
+
+</svg>
