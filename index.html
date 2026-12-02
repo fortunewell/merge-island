@@ -311,16 +311,31 @@ footer{
 </div>
 
 <script>
-const objects=[
- {emoji:"🥥",name:"Coconut"},
- {emoji:"🍋",name:"Lime"},
- {emoji:"🍊",name:"Orange"},
- {emoji:"🍍",name:"Pineapple"},
- {emoji:"🍉",name:"Watermelon"},
- {emoji:"🌺",name:"Tropical Flower"},
- {emoji:"🛖",name:"Beach Hut"},
- {emoji:"⛵",name:"Island Boat"}
+
+const objects = [
+  {id:"coconut", name:"Coconut"},
+  {id:"lime", name:"Lime"},
+  {id:"orange", name:"Orange"},
+  {id:"pineapple", name:"Pineapple"},
+  {id:"watermelon", name:"Watermelon"},
+  {id:"flower", name:"Tropical Flower"},
+  {id:"hut", name:"Beach Hut"},
+  {id:"boat", name:"Island Boat"}
 ];
+
+function renderObject(level) {
+  const item = objects[level];
+
+  return `
+    <svg class="object-art"
+         viewBox="0 0 100 100"
+         role="img"
+         aria-label="${item.name}">
+      <use href="assets/island-objects.svg#item-${item.id}"></use>
+    </svg>
+  `;
+}
+
 
 const SIZE=16;
 const SAVE_KEY="mergeIslandV2";
