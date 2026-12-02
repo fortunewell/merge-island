@@ -425,12 +425,11 @@ function render(){
    cell.classList.add("empty");
    cell.innerHTML='<span class="object">🌱</span>';
   }else{
-   cell.innerHTML=`
-    <span class="object">${objects[level].emoji}</span>
-    <span class="object-name">${objects[level].name}</span>
-   `;
-  }
 
+cell.innerHTML=`
+  ${renderObject(level)}
+  <span class="object-name">${objects[level].name}</span>
+`;
   if(selected===index){
    cell.classList.add("selected");
   }
