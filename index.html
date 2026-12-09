@@ -522,6 +522,21 @@ function message(text){
  document.getElementById("message").innerHTML=text;
 }
 
+function updateMissionDisplay(){
+  const status = document.getElementById("missionStatus");
+  const fill = document.getElementById("missionFill");
+
+  status.textContent =
+    missionProgress + " / " + missionTarget + " Oranges created";
+
+  fill.style.width =
+    Math.min((missionProgress / missionTarget) * 100, 100) + "%";
+
+  if(missionCompleted){
+    status.textContent = "🏆 Mission completed!";
+  }
+}
+
 function selectObject(index){
  const level=board[index];
 
