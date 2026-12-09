@@ -644,8 +644,9 @@ if(level + 1 === 2 && !missionCompleted){
  selected=null;
 
  // Animate the upgraded object.
-updateMissionDisplay();
  render();
+ 
+ updateMissionDisplay();
 
  const upgraded=boardElement.children[first];
  upgraded.classList.add("merging");
