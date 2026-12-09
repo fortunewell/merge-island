@@ -417,6 +417,10 @@ let best=Number(localStorage.getItem("mergeBest")||0);
 let gameOver=false;
 let dragIndex=null;
 
+let missionTarget = 3;
+let missionProgress = 0;
+let missionCompleted = false;
+
 const boardElement=document.getElementById("board");
 
 function saveGame(){
