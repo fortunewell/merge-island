@@ -613,6 +613,17 @@ function mergeObjects(first,second){
  moves++;
  score+=(level+1)*100;
 
+if(level + 1 === 2 && !missionCompleted){
+  missionProgress++;
+
+  if(missionProgress >= missionTarget){
+    missionProgress = missionTarget;
+    missionCompleted = true;
+  }
+
+  updateMissionDisplay();
+}
+
  if(score>best){
   best=score;
  }
@@ -620,6 +631,7 @@ function mergeObjects(first,second){
  selected=null;
 
  // Animate the upgraded object.
+updateMissionDisplay();
  render();
 
  const upgraded=boardElement.children[first];
