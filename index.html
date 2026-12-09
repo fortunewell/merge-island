@@ -458,11 +458,17 @@ function loadGame(){
     Number.isFinite(data.score)&&
     Number.isFinite(data.moves)
    ){
-    board=data.board;
-    score=data.score;
-    moves=data.moves;
-    gameOver=Boolean(data.gameOver);
-    return true;
+    
+board=data.board;
+score=data.score;
+moves=data.moves;
+gameOver=Boolean(data.gameOver);
+
+missionProgress=Number(data.missionProgress)||0;
+missionCompleted=Boolean(data.missionCompleted);
+
+return true;
+
    }
   }
  }catch(error){
