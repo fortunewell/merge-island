@@ -5,7 +5,7 @@
 
 <defs>
 
-  <linearGradient id="coconut" x2="1" y2="1">
+  <linearGradient id="coconutGradient" x2="1" y2="1">
     <stop stop-color="#a96832"/>
     <stop offset=".5" stop-color="#633419"/>
     <stop offset="1" stop-color="#321b10"/>
@@ -29,7 +29,7 @@
     <stop offset="1" stop-color="#12652b"/>
   </linearGradient>
 
-  <linearGradient id="flower" x2="1" y2="1">
+  <linearGradient id="flowerGradient" x2="1" y2="1">
     <stop stop-color="#ffb4e0"/>
     <stop offset=".5" stop-color="#ff4e9b"/>
     <stop offset="1" stop-color="#bd1768"/>
@@ -61,7 +61,7 @@
              fill="#39200e" opacity=".3" filter="url(#shadow)"/>
     <path d="M17 39 Q17 5 50 8 Q85 5 84 42
              Q82 81 50 86 Q18 81 17 39Z"
-          fill="url(#coconut)" stroke="#49230f" stroke-width="3"/>
+          fill="url(#coconutGradient)" stroke="#49230f" stroke-width="3"/>
     <path d="M21 40 Q16 15 44 12 Q28 32 30 62
              Q22 57 21 40Z" fill="#d08a4a" opacity=".5"/>
     <ellipse cx="50" cy="26" rx="22" ry="13"
@@ -146,7 +146,7 @@
   <g id="flower">
     <ellipse cx="50" cy="88" rx="30" ry="6"
              fill="#682342" opacity=".2"/>
-    <g fill="url(#flower)" stroke="#c52670" stroke-width="2">
+    <g fill="url(#flowerGradient)" stroke="#c52670" stroke-width="2">
       <ellipse cx="50" cy="25" rx="15" ry="25"/>
       <ellipse cx="50" cy="25" rx="15" ry="25" transform="rotate(72 50 50)"/>
       <ellipse cx="50" cy="25" rx="15" ry="25" transform="rotate(144 50 50)"/>
