@@ -424,9 +424,16 @@ let missionCompleted = false;
 const boardElement=document.getElementById("board");
 
 function saveGame(){
+ 
  const data={
-  board,score,moves,gameOver
- };
+  board,
+  score,
+  moves,
+  gameOver,
+  missionProgress,
+  missionCompleted
+};
+
 
  try{
   localStorage.setItem(SAVE_KEY,JSON.stringify(data));
