@@ -414,35 +414,38 @@ function createBoard(){
  }
 }
 
+
 function render(){
- boardElement.innerHTML="";
+  boardElement.innerHTML="";
 
- board.forEach((level,index)=>{
-  const cell=document.createElement("div");
+  board.forEach((level,index)=>{
+    const cell=document.createElement("div");
 
-  cell.className="cell";
-  cell.dataset.index=index;
+    cell.className="cell";
+    cell.dataset.index=index;
 
-  if(level===null){
-   cell.classList.add("empty");
-   cell.innerHTML='<span class="object">🌱</span>';
-  }else{
+    if(level===null){
+      cell.classList.add("empty");
+      cell.innerHTML='<span class="object">🌱</span>';
+    }else{
+      cell.innerHTML=`
+        ${renderObject(level)}
+        <span class="object-name">${objects[level].name}</span>
+      `;
+    }
 
-cell.innerHTML=`
-  ${renderObject(level)}
-  <span class="object-name">${objects[level].name}</span>
-`;
-  if(selected===index){
-   cell.classList.add("selected");
-  }
+    if(selected===index){
+      cell.classList.add("selected");
+    }
 
-  boardElement.appendChild(cell);
- });
+    boardElement.appendChild(cell);
+  });
 
- document.getElementById("score").textContent=score;
- document.getElementById("best").textContent=best;
- document.getElementById("moves").textContent=moves;
+  document.getElementById("score").textContent=score;
+  document.getElementById("best").textContent=best;
+  document.getElementById("moves").textContent=moves;
 }
+
 
 function message(text){
  document.getElementById("message").innerHTML=text;
